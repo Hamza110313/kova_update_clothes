@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated customer or administrator profile with saved shipping details and wishlist IDs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 24 },
+        "role": { "type": "string", "enum": ["admin", "customer"] },
+        "wishlistIds": { "type": "array", "description": "Up to 50 saved product IDs." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "phone", "address", "city", "postalCode", "role", "wishlistIds", "createdAt", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Global storefront settings, seasonal promotional campaign, discount code, and shipping thresholds.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "announcementText": { "type": "string", "maxLength": 180 },
+        "featuredSeasonTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "globalDiscountPercent": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 24 },
+        "promoCodePercent": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "whatsappNumber": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "aiAssistantEnabled": { "type": "boolean" },
+        "aiRecommendationMode": { "type": "string", "enum": ["balanced", "budget-first", "trending-first", "new-arrivals"] },
+        "aiWelcomeMessage": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "siteName",
+        "announcementText",
+        "featuredSeasonTitle",
+        "globalDiscountPercent",
+        "promoCode",
+        "promoCodePercent",
+        "freeShippingThreshold",
+        "shippingFee",
+        "whatsappNumber",
+        "aiAssistantEnabled",
+        "aiRecommendationMode",
+        "aiWelcomeMessage",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Fashion catalog item for Men, Women, or Kids with pricing, discount, inventory, sizes, colors, and photography.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Men", "Women", "Kids", "Beauty"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "price": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "stock": { "type": "number" },
+        "sizes": { "type": "array", "description": "Up to 8 size options." },
+        "colors": { "type": "array", "description": "Up to 8 color options." },
+        "description": { "type": "string", "minLength": 4, "maxLength": 600 },
+        "fabric": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "imageUrl": { "type": "string", "minLength": 2, "maxLength": 150000 },
+        "hoverImageUrl": { "type": "string", "maxLength": 150000 },
+        "galleryUrls": { "type": "array", "description": "Up to 6 product gallery image URLs (3 default per garment)." },
+        "isNewArrival": { "type": "boolean" },
+        "isTrending": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "sku",
+        "name",
+        "department",
+        "category",
+        "price",
+        "discountPercent",
+        "stock",
+        "sizes",
+        "colors",
+        "description",
+        "fabric",
+        "imageUrl",
+        "hoverImageUrl",
+        "galleryUrls",
+        "isNewArrival",
+        "isTrending",
+        "isBestSeller",
+        "status",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified customer rating and review for a fashion item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "authorUid", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer fashion order with itemized line maps, shipping details, payment method, and tracking status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "postalCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "paymentMethod": { "type": "string", "enum": ["Card", "Cash on Delivery", "Bank Transfer"] },
+        "items": { "type": "array", "description": "Up to 30 ordered garment items." },
+        "subtotal": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["confirmed", "packing", "shipped", "delivered", "cancelled"] },
+        "trackingCode": { "type": "string", "minLength": 3, "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "customerUid",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "address",
+        "city",
+        "postalCode",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "discountTotal",
+        "shippingFee",
+        "total",
+        "status",
+        "trackingCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry submitted through the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderUid", "name", "email", "subject", "message", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email subscriber for seasonal fashion drops and promotions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "subscribedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "subscribedByUid", "createdAt"]
+    },
+    "AiAnalyticsEvent": {
+      "title": "AiAnalyticsEvent",
+      "description": "Customer search, product click, and cart conversion telemetry from the AI Shopping Assistant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "enum": ["search", "product_click", "add_to_cart"] },
+        "queryText": { "type": "string", "maxLength": 200 },
+        "productId": { "type": "string", "maxLength": 64 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "amountUsd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "eventType", "queryText", "productId", "productName", "amountUsd", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Customer profiles, shipping addresses, wishlist IDs, and RBAC roles."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Global KOVA Atelier storefront discount, promo code, WhatsApp, and AI assistant settings."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Clothing, footwear, accessories, and beauty makeup catalog across Men, Women, Teens, and Beauty."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer star ratings and reviews scoped per product."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer checkout orders with tracking status and shipping information."
+    },
+    "/contactMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer support and Contact Us inquiries."
+    },
+    "/newsletter/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records."
+    },
+    "/aiEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AiAnalyticsEvent" },
+      "description": "AI Shopping Assistant search queries, product clicks, and add-to-cart conversions."
+    }
+  }
+}

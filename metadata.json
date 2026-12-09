@@ -1,0 +1,6 @@
+{
+  "name": "KOVA Atelier",
+  "description": "Contemporary clothing storefront for Men, Women, and Teens with seamless shopping cart checkout and WhatsApp support and order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
